@@ -26,6 +26,13 @@ venv.bak/
 .ipynb_checkpoints
 *.ipynb~
 
+# Archivos de Airflow
+airflow_home/
+logs/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
 
 .coverage
 .tox/
@@ -44,3 +51,9 @@ htmlcov/
 .DS_Store
 Thumbs.db
 olist.db
+
+
+# Archivos de Docker
+*.pid
+*.sock
+.env

@@ -1,0 +1,30 @@
+version: "3.8"
+services:
+  airflow:
+    image: apache/airflow:2.9.3
+    container_name: etl_airflow
+    restart: unless-stopped
+    environment:
+      - AIRFLOW__CORE__LOAD_EXAMPLES=False
+      - AIRFLOW__CORE__EXECUTOR=SequentialExecutor
+      - AIRFLOW__WEBSERVER__EXPOSE_CONFIG=True
+      - AIRFLOW__CORE__DEFAULT_TIMEZONE=America/Bogota
+      # para que el DAG pueda importar orchestration/ y src/ desde /opt/project
+      - PYTHONPATH=/opt/project
+    ports:
+      - "8080:8080"
+    volumes:
+      # DAGs y requirements dentro del contenedor
+      - ./dags:/opt/airflow/dags
+      - ./requirements.txt:/opt/airflow/requirements.txt
+      # Monta TODO tu repo: dataset/, queries/, src/, orchestration/, etc.
+      - ../:/opt/project
+      # Logs de Airflow
+      - airflow_logs:/opt/airflow/logs
+    command: >
+      bash -c "
+        pip install -r /opt/airflow/requirements.txt &&
+        airflow standalone
+      "
+volumes:
+  airflow_logs:

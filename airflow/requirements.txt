@@ -1,0 +1,4 @@
+# Compatibles con Airflow 2.9.x
+pandas==2.1.4
+requests==2.32.3
+# (NO instales SQLAlchemy aquí; Airflow ya trae la versión correcta 1.4.x)
